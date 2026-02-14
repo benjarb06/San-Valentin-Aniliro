@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ani 💌</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: #ffeaf4;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.carta {
+  background: white;
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  animation: fadeIn 1.2s ease;
+}
+
+h1 {
+  color: #d63384;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff4d88;
+  color: white;
+}
+
+#noBtn {
+  background: #ccc;
+}
+
+.opcion {
+  cursor: pointer;
+  margin: 20px 0;
+  transition: transform 0.3s;
+}
+
+.opcion:hover {
+  transform: scale(1.05);
+}
+
+img {
+  width: 200px;
+  border-radius: 15px;
+  margin: 10px;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 24px;
+  animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+.pantalla {
+  display: none;
+}
+
+.activa {
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA 1 -->
+<div id="pantalla1" class="pantalla activa">
+  <div class="carta">
+    <h1>Ani ¿quieres ser mi San Valentín? 💖</h1>
+    <p>Desde que llegaste a mi vida todo es mejor.</p>
+
+<img src="foto4.jpg">
+
+    <button id="yesBtn" onclick="irRespuesta()">Sí ❤️</button>
+    <button id="noBtn" onclick="crecerSi()">No</button>
+  </div>
+</div>
+
+<!-- PANTALLA 2 -->
+<div id="pantalla2" class="pantalla">
+  <div class="carta">
+    <h1>La decisión siempre fue sí, yo sé ❤️</h1>
+
+<img src="foto5.jpg">
+
+    <button onclick="irPlan()">Ver lo que vamos hacer ✨</button>
+  </div>
+</div>
+
+<!-- PANTALLA 3 -->
+<div id="pantalla3" class="pantalla">
+  <div class="carta">
+    <h1>Lo que vamos hacer 💌</h1>
+
+    <div class="opcion" onclick="mensajeFinal()">
+      <h3>COMERME 😏</h3>
+      <img src="foto1.jpg">
+    </div>
+
+    <div class="opcion" onclick="mensajeFinal()">
+      <h3>Ver una peli 🎬</h3>
+      <img src="foto2.jpg">
+    </div>
+
+    <div class="opcion" onclick="mensajeFinal()">
+      <h3>Pasear 🌇</h3>
+      <img src="foto3.jpg">
+    </div>
+
+  </div>
+</div>
+
+<!-- PANTALLA FINAL -->
+<div id="pantalla4" class="pantalla">
+  <div class="carta">
+    <h1>💖</h1>
+    <p style="font-size:20px;">
+    Te amo mucho mi Aniliro, eres lo mejor que me ha pasado en todos los sentidos, 
+    gracias por estar ahí siempre para mi. 
+    Espero que esto siga años y años y años, 
+    porque el amor que te tengo es infinito. 
+    Espero que podamos crecer uno al lado del otro ❤️
+    </p>
+  </div>
+</div>
+
+<script>
+let size = 20;
+
+function crecerSi() {
+  size += 10;
+  document.getElementById("yesBtn").style.fontSize = size + "px";
+}
+
+function irRespuesta() {
+  document.getElementById("pantalla1").classList.remove("activa");
+  document.getElementById("pantalla2").classList.add("activa");
+  corazones();
+}
+
+function irPlan() {
+  document.getElementById("pantalla2").classList.remove("activa");
+  document.getElementById("pantalla3").classList.add("activa");
+}
+
+function mensajeFinal() {
+  document.getElementById("pantalla3").classList.remove("activa");
+  document.getElementById("pantalla4").classList.add("activa");
+  corazones();
+}
+
+function corazones() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
